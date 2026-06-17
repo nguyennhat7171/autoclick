@@ -1,0 +1,100 @@
+--[[
+    ███╗   ██╗██╗  ██╗ █████╗ ████████╗    ██╗  ██╗██╗   ██╗██████╗ 
+    ████╗  ██║██║  ██║██╔══██╗╚══██╔══╝    ██║  ██║██║   ██║██╔══██╗
+    ██╔██╗ ██║███████║███████║   ██║       ███████║██║   ██║██████╔╝
+    ██║╚██╗██║██╔══██║██╔══██║   ██║       ██╔══██║██║   ██║██╔══██╗
+    ██║ ╚████║██║  ██║██║  ██║   ██║       ██║  ██║╚██████╔╝██████╔╝
+    ╚═╝  ╚═══╝╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝       ╚═╝  ╚═╝ ╚═════╝ ╚═════╝ 
+    
+                    N H A T   H U B
+                 Blox Fruits - Auto Click
+                 Delta Mobile (Tối Ưu)
+]]
+
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+    Name = "Nhat Hub | Blox Fruits",
+    LoadingTitle = "Nhat Hub",
+    LoadingSubtitle = "Auto Click Siêu Nhanh",
+})
+
+local MainTab = Window:CreateTab("Auto Click", 4483362458)
+
+MainTab:CreateSection("🔥 Auto Click")
+
+local AutoClick = MainTab:CreateToggle({
+    Name = "Bật Auto Click",
+    CurrentValue = false,
+    Callback = function(Value)
+        getgenv().AutoClickEnabled = Value
+    end,
+})
+
+MainTab:CreateSlider({
+    Name = "Tốc Độ Click (Càng nhỏ càng nhanh)",
+    Range = {0.01, 0.3},
+    Increment = 0.01,
+    CurrentValue = 0.05,
+    Callback = function(Value)
+        getgenv().ClickSpeed = Value
+    end,
+})
+
+-- ==================== AUTO CLICK LOGIC (Tối ưu) ====================
+spawn(function()
+    while wait() do
+        if getgenv().AutoClickEnabled then
+            pcall(function()
+                local vim = game:GetService("VirtualInputManager")
+                vim:SendMouseButtonEvent(0, 0, 0, true, game, 1)   -- Click xuống
+                wait(getgenv().ClickSpeed or 0.05)
+                vim:SendMouseButtonEvent(0, 0, 0, false, game, 1)  -- Click lên
+            end)
+        end
+    end
+end)
+
+MainTab:CreateSection("Tùy Chọn")
+
+MainTab:CreateToggle({
+    Name = "Auto Click Khi Đang Combat",
+    CurrentValue = false,
+    Callback = function(Value)
+        getgenv().ClickOnlyCombat = Value
+    end,
+})
+
+-- ==================== TIỆN ÍCH ====================
+local UtilityTab = Window:CreateTab("Tiện Ích", 4483362458)
+
+UtilityTab:CreateToggle({
+    Name = "NoClip (Xuyên Tường)",
+    CurrentValue = false,
+    Callback = function(Value)
+        getgenv().NoClip = Value
+    end,
+})
+
+game:GetService("RunService").Stepped:Connect(function()
+    if getgenv().NoClip then
+        pcall(function()
+            local char = game.Players.LocalPlayer.Character
+            if char then
+                for _, v in pairs(char:GetDescendants()) do
+                    if v:IsA("BasePart") then
+                        v.CanCollide = false
+                    end
+                end
+            end
+        end)
+    end
+end)
+
+Rayfield:Notify({
+    Title = "Nhat Hub Auto Click",
+    Content = "Đã load thành công!\nBật Auto Click và thử combat xem.",
+    Duration = 7,
+})
+
+print("✅ Nhat Hub Auto Click - Đã tối ưu cho Delta Mobile")
